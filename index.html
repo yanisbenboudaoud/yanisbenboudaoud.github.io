@@ -247,7 +247,7 @@ dialog img{display:block;max-width:100%;max-height:calc(96vh - 100px);margin:aut
 .org:last-child{padding-bottom:0}
 .po{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 24px}
 .po span{font-size:15px;color:var(--soft)}
-.org>.po{align-items:center;row-gap:10px}
+.org>.po{align-items:center}
 .org h3{display:flex;align-items:center;gap:14px}
 .org h3 img{flex:none;width:48px;height:48px;border:1px solid var(--rule);border-radius:8px;background:#fff}
 .org h4{margin:0;font-size:19px;line-height:1.3;font-weight:600}
@@ -255,7 +255,7 @@ dialog img{display:block;max-width:100%;max-height:calc(96vh - 100px);margin:aut
 .org ol>li{position:relative;padding:0 0 32px 62px}
 .org ol>li:last-child{padding-bottom:0}
 /* Une ligne relie tous les rôles, et se remplit avec la lecture. */
-.fil{position:relative;--mi:24px}
+.fil{position:relative;container-type:inline-size;--mi:24px}
 .fil::before,.fil::after{content:"";position:absolute;left:calc(var(--mi) - 1px);top:var(--haut,0);height:var(--long,0);width:2px;background:var(--rule)}
 .fil::after{background:var(--a);transform:scaleY(var(--lu,1));transform-origin:0 0}
 .org h3 img{position:relative;z-index:1}
@@ -264,6 +264,8 @@ dialog img{display:block;max-width:100%;max-height:calc(96vh - 100px);margin:aut
 .res{margin-top:4px;font-size:19px;line-height:1.4;color:var(--t);font-weight:500}
 .org ul{display:grid;gap:8px;margin-top:12px;max-width:66ch}
 .org ul b{font-weight:600}
+/* Colonne trop étroite : la date de chaque employeur va sous son nom, à droite de la ligne. */
+@container(max-width:680px){.org>.po{flex-direction:column;align-items:flex-start}.org>.po>span{margin:-8px 0 0 62px}}
 .ec{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;align-items:start;padding-block:24px;border-top:1px solid var(--rule)}
 .ec:first-child{border:0;padding-top:0}
 .ec:last-child{padding-bottom:0}
@@ -325,14 +327,13 @@ footer :focus-visible{outline-color:#fff}
  .org h3 img{width:40px;height:40px}
  .org h3{gap:12px}
  .org ol>li{padding-left:52px}
- .org>.po>span{margin-left:52px;margin-top:-8px}
+ .org>.po>span{margin:2px 0 0 52px}
  .places span{width:100%}
  /* Sur téléphone : textes plus compacts, dates sous les titres et écrans de l'application en onglets. */
  .moi{width:92px;height:92px;margin-bottom:14px}
  .txt p{margin-block:14px 20px;font-size:18px}
  .txt strong{font-size:20px}
  .po{flex-direction:column;align-items:flex-start}
- .org>.po{align-items:flex-start}
  .st{margin-top:4px}
  #lang,nav .cv{padding-inline:6px;margin-inline:-6px}
  .ecrans{grid-template-columns:repeat(4,auto);gap:12px 0}
